@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suruthi Swaminathan — ML & Computer Vision</title>
+<meta name="description" content="Suruthi Swaminathan — M.S. in AI at RIT. Computer vision on edge hardware, LLM drift detection, and published medical AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+:root{
+  --bg:#F7F7F4; --surface:#FFFFFF; --ink:#16181D; --ink-2:#4B4F58; --ink-3:#80848C;
+  --rule:#E3E3DE; --accent:#1F5FAD; --accent-soft:#E8EFF8; --chip:#EFEFEA;
+  --serif:'Newsreader',Georgia,serif; --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1115; --surface:#171A20; --ink:#ECEDEF; --ink-2:#AEB2BA; --ink-3:#7C818A;
+  --rule:#272B33; --accent:#7EABE8; --accent-soft:#1A2433; --chip:#1E2229;}}
+:root[data-theme="dark"]{
+  --bg:#0F1115; --surface:#171A20; --ink:#ECEDEF; --ink-2:#AEB2BA; --ink-3:#7C818A;
+  --rule:#272B33; --accent:#7EABE8; --accent-soft:#1A2433; --chip:#1E2229;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+nav .me{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:500;margin-right:auto}
+nav a.l{font-size:14px;color:var(--ink-2)} nav a.l:hover{color:var(--ink);text-decoration:none}
+#theme{background:none;border:1px solid var(--rule);color:var(--ink-2);border-radius:6px;padding:4px 9px;font:13px var(--mono);cursor:pointer}
+@media(max-width:620px){nav a.l{display:none}}
+header{padding-block:72px 40px}
+.kicker{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+h1{font:600 clamp(36px,6.5vw,62px)/1.04 var(--serif);letter-spacing:-.02em;margin:0;max-width:16ch;text-wrap:balance}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:18px;color:var(--ink-2);max-width:60ch;margin:22px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{font:500 14px var(--sans);padding:10px 16px;border-radius:7px;border:1px solid var(--rule);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{text-decoration:none;border-color:var(--ink-3)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:56px}
+.stat{padding:20px 18px;border-right:1px solid var(--rule)} .stat:last-child{border-right:0}
+.stat b{display:block;font:500 28px var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink-3)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+section{padding-block:64px 8px}
+h2{font:600 30px/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--ink-3);margin:0 0 26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:500 13px var(--mono);background:var(--chip);color:var(--ink-2);border:1px solid transparent;border-radius:999px;padding:6px 13px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:22px;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:var(--ink-3)}
+.card[hidden]{display:none}
+.meta{display:flex;justify-content:space-between;gap:10px;font:12px var(--mono);color:var(--ink-3);margin-bottom:10px}
+.badge{color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px}
+.card h3{font:600 21px/1.25 var(--serif);margin:0 0 8px}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.metric{font:500 15px var(--mono);color:var(--ink);margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--rule)}
+.metric b{color:var(--accent);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font:12px var(--mono);color:var(--ink-2);border:1px solid var(--rule);border-radius:4px;padding:1px 7px}
+details{margin-top:14px} summary{cursor:pointer;font:500 13px var(--mono);color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none} summary::before{content:"+ "} details[open] summary::before{content:"− "}
+details ul{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:14.5px} details li{margin:4px 0}
+.links{margin-top:auto;padding-top:16px;display:flex;gap:14px;font:500 13px var(--mono)}
+.links .muted{color:var(--ink-3)}
+.timeline{border-left:2px solid var(--rule);margin-left:6px}
+.job{position:relative;padding:0 0 30px 24px}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job .when{font:12px var(--mono);color:var(--ink-3)}
+.job h3{font:600 19px var(--serif);margin:2px 0} .job .org{color:var(--ink-2);font-size:14.5px}
+.job ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px;max-width:72ch}
+.pub{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px;padding:20px 22px}
+.pub cite{font:600 19px/1.35 var(--serif);font-style:normal;display:block}
+.pub p{margin:6px 0 0;color:var(--ink-2);font-size:14.5px}
+.skills{display:grid;grid-template-columns:180px 1fr;gap:10px 22px;font-size:15px}
+.skills dt{font:500 13px var(--mono);color:var(--ink-3);padding-top:2px} .skills dd{margin:0;color:var(--ink-2)}
+@media(max-width:620px){.skills{grid-template-columns:1fr;gap:2px}.skills dd{margin-bottom:12px}}
+footer{margin-top:72px;padding-block:40px;border-top:1px solid var(--rule)}
+footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
+.fine{color:var(--ink-3);font-size:13px;margin-top:34px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="me">suruthi.swaminathan</span>
+  <a class="l" href="#work">Work</a><a class="l" href="#experience">Experience</a><a class="l" href="#research">Research</a><a class="l" href="#contact">Contact</a>
+  <button id="theme" aria-label="Toggle color theme">◐ theme</button>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <p class="kicker">M.S. Artificial Intelligence · RIT · May 2027</p>
+  <h1>I build vision systems that run on <em>real hardware</em> — and study how deployed models drift.</h1>
+  <p class="lede">I'm Suruthi Swaminathan, a machine learning engineer working across computer vision, edge deployment and LLM monitoring. My work goes from PyTorch training through ONNX and TensorRT to devices on a factory floor, and my research asks how to tell when a deployed model has quietly stopped being right.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:suruthiswamy2002@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/suruthiswamy">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/ss3127">LinkedIn</a>
+  </div>
+  <div class="stats" aria-label="Highlights">
+    <div class="stat"><b data-count="4.00" data-dec="2">4.00</b><span>GPA, M.S. in AI at RIT</span></div>
+    <div class="stat"><b>1 of 6</b><span>national finalists, GoI Grand Challenge</span></div>
+    <div class="stat"><b data-count="96" data-suf="%">96%</b><span>LSTM accuracy on 65K frames</span></div>
+    <div class="stat"><b data-count="2" data-suf=" steps">2 steps</b><span>to catch injected LLM drift</span></div>
+  </div>
+</header>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <p class="sub">Filter by area. Open a card for the details.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="cv">Computer vision</button>
+    <button aria-pressed="false" data-f="edge">Edge AI</button>
+    <button aria-pressed="false" data-f="llm">NLP &amp; LLMs</button>
+    <button aria-pressed="false" data-f="research">Research</button>
+  </div>
+  <div class="grid">
+
+    <article class="card" data-tags="cv edge">
+      <div class="meta"><span>2023 – 2024 · Ramco Institute of Technology</span><span class="badge">National finalist</span></div>
+      <h3>Real-time onion grading on NVIDIA Jetson</h3>
+      <p>An automated sorting line for the Government of India Onion Grand Challenge. The system spots diseased onions on a moving conveyor and ejects them without anyone watching.</p>
+      <p class="metric"><b>98%</b> training accuracy · <b>1 of 6</b> national finalists</p>
+      <details><summary>How it works</summary><ul>
+        <li>SSD-MobileNetV1 (300×300) fine-tuned from a COCO-pretrained checkpoint</li>
+        <li>Exported to ONNX and served through TensorRT on a Jetson Nano, against a live 640×480 camera feed</li>
+        <li>A 0.99 confidence threshold, chosen deliberately: throwing out a healthy onion costs more than missing a diseased one</li>
+        <li>The detector drives a GPIO relay that ejects the onion; the prototype received government funding</li>
+      </ul></details>
+      <div class="tags"><span>PyTorch</span><span>ONNX</span><span>TensorRT</span><span>Jetson Nano</span></div>
+      <div class="links"><span class="muted">Team project · code not public</span></div>
+    </article>
+
+    <article class="card" data-tags="cv edge research">
+      <div class="meta"><span>2024 · Final-year project</span><span class="badge">Published</span></div>
+      <h3>Autonomous diabetic retinopathy screening device</h3>
+      <p>A low-cost screening prototype built on zero hardware budget, as the demonstrator for a follow-on funding proposal.</p>
+      <p class="metric">EfficientNetB0 · <b>best of 4</b> CNNs · 5 severity grades</p>
+      <details><summary>How it works</summary><ul>
+        <li>Benchmarked EfficientNetB0, Xception, VGG16 and Inception-V3 with transfer learning</li>
+        <li>An ESP32-CAM captures the image and streams it over Wi-Fi to the classifier</li>
+        <li>A four-LED severity readout with a buzzer alert, an HTML results page, and a custom 230 V to 5 V supply</li>
+      </ul></details>
+      <div class="tags"><span>TensorFlow</span><span>EfficientNet</span><span>ESP32-CAM</span><span>Embedded C</span></div>
+      <div class="links"><span class="muted">Co-authored · see publication below</span></div>
+    </article>
+
+    <article class="card" data-tags="llm research">
+      <div class="meta"><span>2026 · Research</span><span class="badge">Open source</span></div>
+      <h3>Behavioral drift detection for deployed LLMs</h3>
+      <p>A black-box monitor that flags when a deployed language model changes behavior, using only its inputs and outputs.</p>
+      <p class="metric">Caught drift in <b>2 steps</b> · <b>1.2%</b> false positives · ADWIN missed it</p>
+      <details><summary>How it works</summary><ul>
+        <li>Seven signals per response: length, input/output ratio, lexical diversity, punctuation, entropy, readability and sentiment</li>
+        <li>A robust two-pass Mahalanobis baseline feeding a MAD-normalized CUSUM chart</li>
+        <li>Evaluated on a simulated 500-interaction WildChat stream; live generations with Qwen1.5-0.5B are the next step</li>
+      </ul></details>
+      <div class="tags"><span>Qwen1.5</span><span>Mahalanobis</span><span>CUSUM</span><span>River</span></div>
+      <div class="links"><a href="https://github.com/suruthiswamy/llm-behavioral-drift-detection">Code →</a></div>
+    </article>
+
+    <article class="card" data-tags="cv">
+      <div class="meta"><span>2025 · VIT capstone</span><span class="badge">96% accuracy</span></div>
+      <h3>AI physiotherapy assistant</h3>
+      <p>An app that watches an uploaded exercise video, recognizes the movement, and gives spoken corrective feedback for at-home rehabilitation.</p>
+      <p class="metric"><b>96%</b> accuracy · <b>65,000</b> pose-annotated frames</p>
+      <details><summary>How it works</summary><ul>
+        <li>MediaPipe extracts 33 body keypoints per frame, giving 99 features</li>
+        <li>An LSTM classifies the exercise from the keypoint sequence rather than single frames</li>
+        <li>Text-to-speech feedback, served through Streamlit</li>
+      </ul></details>
+      <div class="tags"><span>MediaPipe</span><span>LSTM</span><span>Streamlit</span></div>
+      <div class="links"><span class="muted">Code available on request</span></div>
+    </article>
+
+    <article class="card" data-tags="llm">
+      <div class="meta"><span>2026 · Full-stack</span><span class="badge">Team project</span></div>
+      <h3>ESL vocabulary enhancement platform</h3>
+      <p>A web app that suggests stronger, grade-appropriate words in a student's own paragraph, and explains why each one is better.</p>
+      <p class="metric">Flags up to <b>8</b> words per paragraph · <b>0.85</b> meaning-preservation floor</p>
+      <details><summary>How it works</summary><ul>
+        <li>Candidates are ranked 35% RoBERTa-large contextual fit, 25% BARTScore fluency and 20% SBERT similarity</li>
+        <li>A grade-level check against a 22,000-word lexicon means each suggestion is a genuine step up</li>
+        <li>FastAPI back end, React front end and a Docker image for Hugging Face Spaces</li>
+      </ul></details>
+      <div class="tags"><span>FastAPI</span><span>React</span><span>Docker</span><span>RoBERTa</span></div>
+      <div class="links"><span class="muted">Built with Duvarakanath Senthilkumar</span></div>
+    </article>
+
+    <article class="card" data-tags="cv llm">
+      <div class="meta"><span>2025 · Coursework</span><span class="badge">Open source</span></div>
+      <h3>Parameter-efficient fine-tuning of CLIP</h3>
+      <p>Adapting a frozen CLIP ViT-B/32 to new classification tasks, comparing adapters with LoRA.</p>
+      <p class="metric">CIFAR-10 <b>72.8% → 96.5%</b> · Caltech-101 <b>79.3% → 94.7%</b></p>
+      <details><summary>How it works</summary><ul>
+        <li>Bottleneck adapters injected into all 12 transformer blocks, with the backbone frozen</li>
+        <li>LoRA reached 89.0% on Caltech-101 with about 8× fewer trainable parameters than adapters</li>
+        <li>The repository documents known issues openly</li>
+      </ul></details>
+      <div class="tags"><span>CLIP</span><span>LoRA</span><span>Adapters</span><span>PyTorch</span></div>
+      <div class="links"><a href="https://github.com/suruthiswamy/clip-parameter-efficient-finetuning">Code →</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <p class="sub">Research and industry roles.</p>
+  <div class="timeline">
+    <div class="job"><div class="when">2026 – present</div><h3>Graduate Researcher</h3><div class="org">Rochester Institute of Technology · Concept drift in manufacturing</div>
+      <ul><li>Benchmarked 8 papers on drift detection in manufacturing, across steel, casting and automotive production lines.</li><li>Identified a research gap for the lab: the drift systems actually deployed can't explain their alarms, and the explainable methods haven't been deployed.</li></ul></div>
+    <div class="job"><div class="when">2023 – 2024</div><h3>Research Intern</h3><div class="org">Ramco Institute of Technology · Government of India Onion Grand Challenge</div>
+      <ul><li>Built a real-time edge vision grading system on an NVIDIA Jetson Nano. The team reached the national finals as one of 6 teams and received government funding.</li></ul></div>
+    <div class="job"><div class="when">Mar 2023 – Oct 2023</div><h3>AI / Machine Learning Research Intern</h3><div class="org">Quantanics Techserv</div>
+      <ul><li>Built the embedded computer vision foundation, Python and OpenCV pipelines on embedded hardware, that was later used in the Grand Challenge.</li></ul></div>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Publication</h2>
+  <p class="sub">Peer-facing work.</p>
+  <div class="pub">
+    <cite>Autonomous Diabetic Retinopathy Screening Device for Prediction and Classification</cite>
+    <p>A. Lakshmi, S. Monica, S. Suruthi · International Conference, Suguna College of Engineering and Technology · 2024</p>
+  </div>
+  <h2 style="margin-top:48px">Skills</h2>
+  <p class="sub">Tools I use in practice.</p>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, SQL, R, C, Embedded C, Java, Verilog HDL</dd>
+    <dt>ML &amp; deep learning</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face Transformers, OpenCV, MediaPipe</dd>
+    <dt>Deployment</dt><dd>ONNX, TensorRT, CUDA, Docker, FastAPI, REST APIs, React, Streamlit, Git, Linux, AWS, GCP</dd>
+    <dt>Edge hardware</dt><dd>NVIDIA Jetson Nano, ESP32 / ESP32-CAM, Raspberry Pi, Arduino</dd>
+    <dt>Statistics</dt><dd>Hypothesis testing, ANOVA, regression, Monte Carlo simulation, CUSUM, Minitab, Tableau, Power BI</dd>
+  </dl>
+</section>
+
+<footer id="contact">
+  <h2>Let's talk</h2>
+  <p style="color:var(--ink-2);max-width:60ch;margin:0">I'm looking for full-time Machine Learning Engineer, Computer Vision Engineer, Data Scientist and Software Engineer roles starting May 2027. I'm on an F-1 visa and eligible for 3 years of STEM OPT.</p>
+  <div class="cta">
+    <a class="btn primary" href="mailto:suruthiswamy2002@gmail.com">suruthiswamy2002@gmail.com</a>
+    <a class="btn" href="https://linkedin.com/in/ss3127">LinkedIn</a>
+    <a class="btn" href="https://github.com/suruthiswamy">GitHub</a>
+  </div>
+  <p class="fine">© 2026 Suruthi Swaminathan · Rochester, NY</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  btn.addEventListener('click',function(){
+    var dark = root.getAttribute('data-theme')==='dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+  var fb=[].slice.call(document.querySelectorAll('.filters button')), cards=[].slice.call(document.querySelectorAll('.card'));
+  fb.forEach(function(b){ b.addEventListener('click',function(){
+    fb.forEach(function(x){x.setAttribute('aria-pressed', String(x===b));});
+    var f=b.dataset.f; cards.forEach(function(c){ c.hidden = !(f==='all' || c.dataset.tags.split(' ').indexOf(f)>-1); });
+  });});
+  // count-up: values are already visible at rest; animate only once, only if motion is allowed
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+    var els=[].slice.call(document.querySelectorAll('[data-count]'));
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; io.unobserve(e.target);
+      var el=e.target, end=parseFloat(el.dataset.count), dec=+(el.dataset.dec||0), suf=el.dataset.suf||'', t0=null;
+      function step(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/900,1), v=end*(1-Math.pow(1-p,3));
+        el.textContent=v.toFixed(dec)+suf; if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step); }); },{threshold:.6});
+    els.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
