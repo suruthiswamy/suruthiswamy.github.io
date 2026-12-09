@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Suruthi Swaminathan — ML & Computer Vision</title>
-<meta name="description" content="Suruthi Swaminathan — M.S. in AI at RIT. Computer vision on edge hardware, LLM drift detection, and published medical AI.">
+<meta name="description" content="Suruthi Swaminathan — M.S. in AI at RIT. Computer vision on edge hardware, agentic AI for industrial anomaly detection, full-stack web apps, and published medical AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <style>
@@ -97,8 +97,8 @@ footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
 <div class="wrap">
 <header>
   <p class="kicker">M.S. Artificial Intelligence · RIT · May 2027</p>
-  <h1>I build vision systems that run on <em>real hardware</em> — and study how deployed models drift.</h1>
-  <p class="lede">I'm Suruthi Swaminathan, a machine learning engineer working across computer vision, edge deployment and LLM monitoring. My work goes from PyTorch training through ONNX and TensorRT to devices on a factory floor, and my research asks how to tell when a deployed model has quietly stopped being right.</p>
+  <h1>I build AI systems that run on <em>real hardware</em> — and the software that puts them in people's hands.</h1>
+  <p class="lede">I'm Suruthi Swaminathan, a machine learning engineer working across computer vision, edge deployment, AI agents and full-stack web apps. My work goes from PyTorch training through ONNX and TensorRT to devices on a factory floor, and my research builds tools that help AI agents tell real equipment faults from false alarms.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:suruthiswamy2002@gmail.com">Email me</a>
     <a class="btn" href="https://github.com/suruthiswamy">GitHub</a>
@@ -108,7 +108,7 @@ footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
     <div class="stat"><b data-count="4.00" data-dec="2">4.00</b><span>GPA, M.S. in AI at RIT</span></div>
     <div class="stat"><b>1 of 6</b><span>national finalists, GoI Grand Challenge</span></div>
     <div class="stat"><b data-count="96" data-suf="%">96%</b><span>LSTM accuracy on 65K frames</span></div>
-    <div class="stat"><b data-count="2" data-suf=" steps">2 steps</b><span>to catch injected LLM drift</span></div>
+    <div class="stat"><b>~10×</b><span>fewer wrong maintenance decisions, agentic AI research</span></div>
   </div>
 </header>
 
@@ -120,6 +120,7 @@ footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
     <button aria-pressed="false" data-f="cv">Computer vision</button>
     <button aria-pressed="false" data-f="edge">Edge AI</button>
     <button aria-pressed="false" data-f="llm">NLP &amp; LLMs</button>
+    <button aria-pressed="false" data-f="web">Web &amp; data</button>
     <button aria-pressed="false" data-f="research">Research</button>
   </div>
   <div class="grid">
@@ -153,22 +154,8 @@ footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
       <div class="links"><span class="muted">Co-authored · see publication below</span></div>
     </article>
 
-    <article class="card" data-tags="llm research">
-      <div class="meta"><span>2026 · Research</span><span class="badge">Open source</span></div>
-      <h3>Behavioral drift detection for deployed LLMs</h3>
-      <p>A black-box monitor that flags when a deployed language model changes behavior, using only its inputs and outputs.</p>
-      <p class="metric">Caught drift in <b>2 steps</b> · <b>1.2%</b> false positives · ADWIN missed it</p>
-      <details><summary>How it works</summary><ul>
-        <li>Seven signals per response: length, input/output ratio, lexical diversity, punctuation, entropy, readability and sentiment</li>
-        <li>A robust two-pass Mahalanobis baseline feeding a MAD-normalized CUSUM chart</li>
-        <li>Evaluated on a simulated 500-interaction WildChat stream; live generations with Qwen1.5-0.5B are the next step</li>
-      </ul></details>
-      <div class="tags"><span>Qwen1.5</span><span>Mahalanobis</span><span>CUSUM</span><span>River</span></div>
-      <div class="links"><a href="https://github.com/suruthiswamy/llm-behavioral-drift-detection">Code →</a></div>
-    </article>
-
     <article class="card" data-tags="cv">
-      <div class="meta"><span>2025 · VIT capstone</span><span class="badge">96% accuracy</span></div>
+      <div class="meta"><span>2025 · Capstone, Vellore Institute of Technology</span><span class="badge">96% accuracy</span></div>
       <h3>AI physiotherapy assistant</h3>
       <p>An app that watches an uploaded exercise video, recognizes the movement, and gives spoken corrective feedback for at-home rehabilitation.</p>
       <p class="metric"><b>96%</b> accuracy · <b>65,000</b> pose-annotated frames</p>
@@ -181,18 +168,32 @@ footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
       <div class="links"><span class="muted">Code available on request</span></div>
     </article>
 
-    <article class="card" data-tags="llm">
+    <article class="card" data-tags="llm web">
       <div class="meta"><span>2026 · Full-stack</span><span class="badge">Team project</span></div>
       <h3>ESL vocabulary enhancement platform</h3>
       <p>A web app that suggests stronger, grade-appropriate words in a student's own paragraph, and explains why each one is better.</p>
       <p class="metric">Flags up to <b>8</b> words per paragraph · <b>0.85</b> meaning-preservation floor</p>
       <details><summary>How it works</summary><ul>
-        <li>Candidates are ranked 35% RoBERTa-large contextual fit, 25% BARTScore fluency and 20% SBERT similarity</li>
+        <li>Candidates are ranked on RoBERTa-large contextual fit, BARTScore fluency and SBERT meaning similarity</li>
         <li>A grade-level check against a 22,000-word lexicon means each suggestion is a genuine step up</li>
-        <li>FastAPI back end, React front end and a Docker image for Hugging Face Spaces</li>
+        <li>I built the React front end, which talks to a FastAPI back end; the app ships as a Docker image for Hugging Face Spaces</li>
       </ul></details>
       <div class="tags"><span>FastAPI</span><span>React</span><span>Docker</span><span>RoBERTa</span></div>
       <div class="links"><span class="muted">Built with Duvarakanath Senthilkumar</span></div>
+    </article>
+
+    <article class="card" data-tags="web">
+      <div class="meta"><span>2026 · Analytics</span><span class="badge">Power BI</span></div>
+      <h3>Peer-university enrollment benchmarking &amp; forecast</h3>
+      <p>A refreshable Power BI report comparing enrollment at five tech-focused universities from 2010 to 2021, with a forecast to 2025.</p>
+      <p class="metric">Beat a naive baseline in <b>8 of 10</b> series · error cut by <b>more than half</b></p>
+      <details><summary>How it works</summary><ul>
+        <li>Pulls federal IPEDS data from a public API in Power Query, modeled in a star schema with DAX KPIs (YoY growth, graduate share, peer average)</li>
+        <li>Data checked before analysis; one peer with flawed data was screened out</li>
+        <li>Shows two growth models: Georgia Tech's graduate share rose from ~34% to 64% (2013–2021), while Purdue and Virginia Tech stayed undergraduate-focused</li>
+        <li>Damped-trend ETS forecasts (statsmodels) with 80% intervals; in a 2019–2021 backtest, average error was ~980 vs ~2,046 students for the naive baseline</li>
+      </ul></details>
+      <div class="tags"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>statsmodels</span></div>
     </article>
 
     <article class="card" data-tags="cv llm">
@@ -215,8 +216,8 @@ footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
   <h2>Experience</h2>
   <p class="sub">Research and industry roles.</p>
   <div class="timeline">
-    <div class="job"><div class="when">2026 – present</div><h3>Graduate Researcher</h3><div class="org">Rochester Institute of Technology · Concept drift in manufacturing</div>
-      <ul><li>Benchmarked 8 papers on drift detection in manufacturing, across steel, casting and automotive production lines.</li><li>Identified a research gap for the lab: the drift systems actually deployed can't explain their alarms, and the explainable methods haven't been deployed.</li></ul></div>
+    <div class="job"><div class="when">Fall 2026 – present</div><h3>Graduate Research Assistant</h3><div class="org">Rochester Institute of Technology · Agentic AI for industrial anomaly detection</div>
+      <ul><li>Built Python simulation tools on real industrial sensor data and made them available to AI agents through an MCP server.</li><li>Designed diagnostic tools that help an AI agent tell real equipment faults from false alarms, reducing wrong maintenance decisions roughly tenfold, with reproducible test scenarios and automated grading.</li></ul></div>
     <div class="job"><div class="when">2023 – 2024</div><h3>Research Intern</h3><div class="org">Ramco Institute of Technology · Government of India Onion Grand Challenge</div>
       <ul><li>Built a real-time edge vision grading system on an NVIDIA Jetson Nano. The team reached the national finals as one of 6 teams and received government funding.</li></ul></div>
     <div class="job"><div class="when">Mar 2023 – Oct 2023</div><h3>AI / Machine Learning Research Intern</h3><div class="org">Quantanics Techserv</div>
@@ -225,26 +226,38 @@ footer h2{margin-bottom:10px} footer .cta{margin-top:18px}
 </section>
 
 <section id="research">
-  <h2>Publication</h2>
+  <h2>Publications</h2>
   <p class="sub">Peer-facing work.</p>
   <div class="pub">
     <cite>Autonomous Diabetic Retinopathy Screening Device for Prediction and Classification</cite>
     <p>A. Lakshmi, S. Monica, S. Suruthi · International Conference, Suguna College of Engineering and Technology · 2024</p>
   </div>
+  <div class="pub">
+    <cite>Conference paper on agentic AI for industrial anomaly detection</cite>
+    <p>Second author · in preparation for ASME MSEC 2027</p>
+  </div>
+  <h2 style="margin-top:48px">Education</h2>
+  <p class="sub">Degrees.</p>
+  <dl class="skills">
+    <dt>Rochester Institute of Technology</dt><dd>M.S., Artificial Intelligence · GPA 4.00 · expected May 2027</dd>
+    <dt>Vellore Institute of Technology</dt><dd>Postgraduate Certification, Artificial Intelligence · GPA 10/10 · 2024 – 2025</dd>
+    <dt>Ramco Institute of Technology</dt><dd>B.E., Electronics and Communication Engineering · GPA 8.59/10 · 2020 – 2024</dd>
+  </dl>
   <h2 style="margin-top:48px">Skills</h2>
   <p class="sub">Tools I use in practice.</p>
   <dl class="skills">
-    <dt>Languages</dt><dd>Python, SQL, R, C, Embedded C, Java, Verilog HDL</dd>
+    <dt>Languages</dt><dd>Python, SQL, JavaScript, R, C, Embedded C, Java, Verilog HDL</dd>
+    <dt>Web</dt><dd>HTML, CSS, JavaScript, React, FastAPI, REST APIs, Streamlit, GitHub Pages</dd>
     <dt>ML &amp; deep learning</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face Transformers, OpenCV, MediaPipe</dd>
-    <dt>Deployment</dt><dd>ONNX, TensorRT, CUDA, Docker, FastAPI, REST APIs, React, Streamlit, Git, Linux, AWS, GCP</dd>
+    <dt>Deployment</dt><dd>ONNX, TensorRT, CUDA, Docker, Git, Linux, AWS, GCP, LLM agents (MCP)</dd>
     <dt>Edge hardware</dt><dd>NVIDIA Jetson Nano, ESP32 / ESP32-CAM, Raspberry Pi, Arduino</dd>
-    <dt>Statistics</dt><dd>Hypothesis testing, ANOVA, regression, Monte Carlo simulation, CUSUM, Minitab, Tableau, Power BI</dd>
+    <dt>Statistics</dt><dd>Hypothesis testing, ANOVA, regression, time-series forecasting, Monte Carlo simulation, pandas, Power BI (Power Query, DAX), Tableau, Minitab</dd>
   </dl>
 </section>
 
 <footer id="contact">
   <h2>Let's talk</h2>
-  <p style="color:var(--ink-2);max-width:60ch;margin:0">I'm looking for full-time Machine Learning Engineer, Computer Vision Engineer, Data Scientist and Software Engineer roles starting May 2027. I'm on an F-1 visa and eligible for 3 years of STEM OPT.</p>
+  <p style="color:var(--ink-2);max-width:60ch;margin:0">I'm looking for on-campus student roles for Spring 2027, and full-time Machine Learning Engineer, Computer Vision Engineer, Data Scientist and Software Engineer roles starting May 2027. I'm on an F-1 visa and eligible for 3 years of STEM OPT.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:suruthiswamy2002@gmail.com">suruthiswamy2002@gmail.com</a>
     <a class="btn" href="https://linkedin.com/in/ss3127">LinkedIn</a>
